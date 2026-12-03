@@ -17,7 +17,7 @@ Students can create an account from `/register`. Public registration always assi
 
 The root `vercel.json` deploys the React app in `frontend/` and the Laravel API as a container service. Requests to `/api/*` go to Laravel; other paths go to the React single-page app.
 
-Before deploying, configure `APP_KEY` and a durable external database in Vercel's environment settings. The Docker image excludes the local SQLite database, and Vercel container filesystems are ephemeral. Add the matching PDO extension to the `Dockerfile` if your database driver requires it, then run `php artisan migrate --force` against that database as a separate deployment step. Store uploaded files in external object storage.
+Before deploying, configure `APP_KEY` and a durable external MySQL database in Vercel's environment settings: `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`. The Docker image includes `pdo_mysql` and excludes the local SQLite database; Vercel container filesystems are ephemeral. Run `php artisan migrate --force` against the external database as a separate deployment step. Store uploaded files in external object storage. The Laravel health endpoint is available at `/up`.
 
 ## About Laravel
 

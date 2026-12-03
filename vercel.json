@@ -19,6 +19,12 @@
   },
   "rewrites": [
     {
+      "source": "/up",
+      "destination": {
+        "service": "app"
+      }
+    },
+    {
       "source": "/api/(.*)",
       "destination": {
         "service": "app"
