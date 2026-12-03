@@ -13,6 +13,12 @@ This Laravel 12 project requires PHP 8.3–8.5. Laravel 12.73 is not compatible 
 
 Students can create an account from `/register`. Public registration always assigns the student role; teacher and administrator accounts must be created by an administrator.
 
+## Deploying to Vercel
+
+The root `vercel.json` deploys the React app in `frontend/` and the Laravel API as a container service. Requests to `/api/*` go to Laravel; other paths go to the React single-page app.
+
+Before deploying, configure `APP_KEY` and a durable external database in Vercel's environment settings. The Docker image excludes the local SQLite database, and Vercel container filesystems are ephemeral. Add the matching PDO extension to the `Dockerfile` if your database driver requires it, then run `php artisan migrate --force` against that database as a separate deployment step. Store uploaded files in external object storage.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
